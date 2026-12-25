@@ -25,9 +25,9 @@ const lang = Astro.params.lang as Lang;
     <section class="section">
       <div class="container split">
         <div class="grid">
-          <article class="card"><div class="card-body"><Mail size={24} aria-hidden="true" /><h2>Email</h2><p>{siteConfig.email}</p></div></article>
-          <article class="card"><div class="card-body"><Phone size={24} aria-hidden="true" /><h2>Phone</h2><p>{siteConfig.phone}</p></div></article>
-          <article class="card"><div class="card-body"><MessageCircle size={24} aria-hidden="true" /><h2>WhatsApp</h2><p>{siteConfig.whatsapp}</p></div></article>
+          <article class="card"><div class="card-body"><Mail size={24} aria-hidden="true" /><h2>Email</h2><p><a href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a></p></div></article>
+          <article class="card"><div class="card-body"><Phone size={24} aria-hidden="true" /><h2>Phone</h2><p><a href={`tel:${siteConfig.phone.replace(/\s/g, "")}`}>{siteConfig.phone}</a></p></div></article>
+          <article class="card"><div class="card-body"><MessageCircle size={24} aria-hidden="true" /><h2>WhatsApp</h2><p><a href={`https://wa.me/${siteConfig.whatsapp.replace(/\D/g, "")}`}>{siteConfig.whatsapp}</a></p></div></article>
         </div>
         <LeadForm lang={lang} />
       </div>

@@ -22,15 +22,15 @@ const schema = [organizationSchema(), websiteSchema(lang)];
 
 <Layout
   lang={lang}
-  title={`${siteConfig.brand} | ${heroSlides[0].title[lang]}`}
-  description={heroSlides[0].body[lang]}
+  title={lang === "en" ? "Diesel, Electric & Rough Terrain Forklifts | WEGO" : `${siteConfig.brand} | ${heroSlides[0].title[lang]}`}
+  description={lang === "en" ? "Compare WEGO diesel, lithium electric and rough terrain forklifts for warehouses and outdoor yards. Request a quote by capacity, lift height and destination." : heroSlides[0].body[lang]}
   path="/"
   image={heroSlides[0].image}
   schema={schema}
 >
   <main>
     <section class="hero wego-home-hero" data-home-hero>
-      <h1 class="sr-only">{heroSlides[0].title[lang]}</h1>
+      <h1 class="sr-only">{lang === "en" ? "WEGO Diesel, Electric and Rough Terrain Forklifts" : heroSlides[0].title[lang]}</h1>
       <div class="hero-slider" aria-hidden="true">
         {
           heroSlides.map((slide, index) => (
@@ -53,8 +53,8 @@ const schema = [organizationSchema(), websiteSchema(lang)];
       <div class="container">
         <div class="section-heading">
           <span class="section-label">Products</span>
-          <h2 class="section-title">Current forklift families</h2>
-          <p class="section-intro">The product center stays organized around real export inquiry paths rather than retail pricing pages.</p>
+          <h2 class="section-title">Forklifts by application and power type</h2>
+          <p class="section-intro">Compare lithium electric forklifts for warehouse aisles, diesel models for loading yards and rough terrain forklifts for uneven ground.</p>
         </div>
         <div class="product-family-grid">
           {
@@ -105,10 +105,10 @@ const schema = [organizationSchema(), websiteSchema(lang)];
         <div>
           <span class="section-label">Contact Us</span>
           <h2 class="section-title">Leave a message</h2>
-          <p class="section-intro">Use the form as the main conversion point for organic search traffic and direct overseas inquiries.</p>
+          <p class="section-intro">For a quote, include your load weight, lift height and delivery country.</p>
           <div class="contact-direct">
-            <p><strong>Email</strong> {siteConfig.email}</p>
-            <p><strong>Phone / WhatsApp</strong> {siteConfig.phone}</p>
+            <p><strong>Email</strong> <a href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a></p>
+            <p><strong>Phone / WhatsApp</strong> <a href={`tel:${siteConfig.phone.replace(/\s/g, "")}`}>{siteConfig.phone}</a> · <a href={`https://wa.me/${siteConfig.whatsapp.replace(/\D/g, "")}`}>WhatsApp</a></p>
             <p><strong>Address</strong> {siteConfig.address}</p>
           </div>
         </div>

@@ -104,10 +104,29 @@ function productTranslations(seed: ProductSeed): Product["translations"] {
     ko: seed.mastType.includes("3-stage") ? "3단 마스트" : seed.mastType.includes("2-stage") ? "2단 마스트" : "선택형 마스트",
     ar: seed.mastType.includes("3-stage") ? "سارية ثلاثية المراحل" : seed.mastType.includes("2-stage") ? "سارية ثنائية المراحل" : "سارية قابلة للتخصيص"
   };
+  const buyerGuide: Record<string, string> = {
+    "WG-D25-3M": "For container loading, compare the lowered mast height with the container door and the lift height needed inside.",
+    "WG-D25-C": "For loading bays, send the dock height and pallet depth to check fork length and mast options.",
+    "WG-L25": "For warehouse use, check aisle width with a loaded pallet and plan charging around shift breaks.",
+    "WG-D30-2M": "For yard loading, compare the two-stage mast height with the lowest doorway along your route.",
+    "WG-L30": "For multi-shift handling, share hours per shift and available charging windows to size the battery.",
+    "A35-2M": "Check the two-stage mast clearance under loading canopies and specify the required unloading height.",
+    "K35": "For indoor handling, confirm the charging supply, shift length and turning space at rack ends.",
+    "WG-D35-C": "For mixed pallet sizes, send the widest load and its load centre to check fork and attachment options.",
+    "WG-RT35": "For uneven yards and construction sites, specify ground conditions, gradients and the loaded travel distance.",
+    "WG-D40-2M": "Compare the two-stage mast with your warehouse door height and truck bed height before ordering.",
+    "WG-D40-3M": "For high stacking, request the residual capacity at your top rack level and the lowered mast height.",
+    "A50-3M": "For heavy loads at height, check the capacity chart for your attachment, lift height and load centre.",
+    "WG-D70-2M": "For steel bundles, confirm bundle length, load centre and turning space in the loading yard.",
+    "WG-D80": "For machinery handling, provide the lifting points and load dimensions to check fork spacing.",
+    "WG-D100": "For heavy yard lifts, request axle loads and check pavement limits along the travel route.",
+    MC12: "For stacking in narrow aisles, check pallet openings, rack height and turning clearance."
+  };
+  const guide = buyerGuide[seed.sku] || "Specify the load centre and lift height for a quotation.";
   const templates: Record<Lang, { short: string; seo: string; highlights: string[]; applications: string[] }> = {
     en: {
-      short: `${names.en} with ${seed.capacity} rated capacity and ${mast.en.toLowerCase()}. Confirm the final powertrain, lift height, tyres, and attachments for export.`,
-      seo: `View specifications and current images for ${names.en}. Request a confirmed WEGO export quotation for your destination, quantity, and configuration.`,
+      short: `${names.en} (${seed.sku}). ${guide}`,
+      seo: `${names.en}. ${guide}`,
       highlights: [`Rated capacity: ${seed.capacity}`, `Model: ${seed.sku}`, `${mast.en}; final configuration is confirmed before quotation`],
       applications: seed.applications ?? ["Factory and warehouse material handling", "Loading, unloading, and short-distance transport", "Export projects requiring model and attachment confirmation"]
     },
@@ -159,7 +178,7 @@ function productTranslations(seed: ProductSeed): Product["translations"] {
     (Object.keys(templates) as Lang[]).map((lang) => [lang, {
       name: names[lang],
       shortDescription: templates[lang].short,
-      seoTitle: `${names[lang]} | ${kind[lang]} | WEGO`,
+      seoTitle: lang === "en" && !seed.name.includes(seed.sku) ? `${seed.name} | ${seed.sku}` : names[lang],
       seoDescription: templates[lang].seo,
       highlights: templates[lang].highlights,
       applications: templates[lang].applications

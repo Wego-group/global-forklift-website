@@ -1,3 +1,4 @@
+import { archiveInquiry } from "../_lib/inquiries.js";
 import { randomUUID } from "node:crypto";
 import { escapeHtml, sendWxPusher } from "../../netlify/lib/wxpusher.mjs";
 
@@ -17,6 +18,9 @@ function response(statusCode, body) {
 
 async function parseBody(request) {
   const contentType = request.headers.get("content-type") || "";
+  if (contentType.includes("multipart/form-data")) {
+    return Object.fromEntries(await request.formData());
+  }
   const raw = await request.text();
 
   if (contentType.includes("application/json")) {
@@ -163,6 +167,10 @@ export async function POST(request) {
     }
 
     const inquiryId = createInquiryId();
+    const archived = await archiveInquiry({
+      ...lead, id: inquiryId, site: "wego",
+      country: lead.country || request.headers.get("x-vercel-ip-country") || ""
+    });
     const wxPusherConfigured = Boolean(process.env.WXPUSHER_SPT?.trim());
     const webhookConfigured = Boolean(process.env.LEAD_WEBHOOK_URL?.trim());
     const deliver = wxPusherConfigured ? sendInquiryNotification : webhookConfigured ? sendWebhook : null;
@@ -183,10 +191,12 @@ export async function POST(request) {
           provider: wxPusherConfigured ? "wxpusher" : "webhook",
           error: error instanceof Error ? error.message : "Lead delivery failed"
         });
+        if (archived) return response(200, { ok: true, mode: "archived", inquiry_id: inquiryId });
         return response(502, { ok: false, error: "Lead delivery failed", inquiry_id: inquiryId });
       }
     }
 
+    if (archived) return response(200, { ok: true, mode: "archived", inquiry_id: inquiryId });
     return response(200, {
       ok: true,
       mode: "dry-run",

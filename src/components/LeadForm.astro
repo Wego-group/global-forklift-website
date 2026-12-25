@@ -24,7 +24,7 @@ const {
 } = Astro.props;
 ---
 
-<form class="lead-form" data-lead-form data-email={siteConfig.email} data-success={t(lang, "formSuccess")} data-error={t(lang, "formError")} action="/api/lead" method="post">
+<form class="lead-form" data-lead-form data-required={t(lang, "contactRequired")} data-email={siteConfig.email} data-success={t(lang, "formSuccess")} data-error={`${t(lang, "formError")} ${siteConfig.email}`} action="/api/lead" method="post">
   <input type="hidden" name="language" value={lang} />
   <input type="hidden" name="source_path" value={Astro.url.pathname} />
   <input type="hidden" name="inquiry_type" value={inquiryType} />
@@ -101,6 +101,11 @@ const {
       const error = form.dataset.error || "Endpoint unavailable.";
       const formData = new FormData(form);
 
+      if (!String(formData.get("email")).trim() && !String(formData.get("phone")).trim()) {
+        if (status) status.textContent = form.dataset.required || "";
+        form.querySelector<HTMLInputElement>("[name=email]")?.focus();
+        return;
+      }
       if (submit instanceof HTMLButtonElement) submit.disabled = true;
       try {
         const response = await fetch(form.action, { method: "POST", headers: { Accept: "application/json" }, body: formData });

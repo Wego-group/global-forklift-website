@@ -149,7 +149,7 @@ const schema = product ? [productSchema(product, lang), breadcrumbSchema(breadcr
                   <h1 class="section-title">{getProductName(product, lang)}</h1>
                   <p class="lead">{product.translations[lang].shortDescription}</p>
                   <div class="quote-panel" aria-label={t(lang, "requestQuote")}>
-                    <span>{t(lang, "requestQuote")}</span>
+                    <a class="btn primary" href="#inquiry">{t(lang, "requestQuote")}</a>
                     <p>{t(lang, "quoteDisclaimer")}</p>
                   </div>
                   {product.brochure && (
